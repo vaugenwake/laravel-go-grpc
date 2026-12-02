@@ -14,7 +14,7 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 - `events/` & `listeners/` — Application events and listeners.
 - `database/` — Migrations, seeders, and factories.
 - `proto/` — Protobuf definitions (buf module root). `gen/` holds the generated Go code; never edit it by hand.
-- `rpc/` — gRPC server (`rpc.NewServer`, built in `services.New`) and one package per service (`rpc/versions`). Register services in `routes/grpc.go`.
+- `rpc/` — gRPC server (`rpc.NewServer`, built in `services.New`) and one package per service (`rpc/posts`, `rpc/versions`). Register services in `routes/grpc.go`. A service validates with `rpc.Validate(ctx, &input)` using the same input struct as the HTTP handler, calls the same `actions/` functions, and returns model and framework errors unchanged: the server maps their HTTP status to a gRPC code (404 → `NotFound`, 422 → `InvalidArgument` with field violations).
 - `resources/js/pages/` — Inertia React page components.
 - `tests/feature/` — Feature and direct component tests using `tests.New(t)`.
 

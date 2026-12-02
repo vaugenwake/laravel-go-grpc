@@ -20,6 +20,11 @@ func database(ctx context.Context) error {
 		user.Name = "Test User"
 		user.Email = "test@example.com"
 	})
+	if err != nil {
+		return err
+	}
+
+	_, err = factories.Post.CreateMany(ctx, 25)
 
 	return err
 }

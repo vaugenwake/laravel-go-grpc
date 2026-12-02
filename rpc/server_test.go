@@ -3,12 +3,15 @@ package rpc_test
 import (
 	"context"
 	"errors"
+	"fmt"
 	"log/slog"
+	"net/http"
 	"sync"
 	"testing"
 
 	"go.laravel.com/config"
 	"go.laravel.com/laraveltest"
+	"go.laravel.com/web"
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
@@ -176,4 +179,16 @@ func TestUnknownMethodsAreLogged(t *testing.T) {
 
 	assertStatus(t, err, codes.Unimplemented, "unknown method /app.v1.VersionService/Missing")
 	logs.find(t, "GRPC /app.v1.VersionService/Missing 501")
+}
+
+func TestErrorsWithA4xxStatusReachTheClientAsTheirCode(t *testing.T) {
+	client := tests.New(t)
+	rpc := serve(t, client, func(context.Context) (*appv1.GetVersionResponse, error) {
+		return nil, fmt.Errorf("checking ownership: %w", &web.Error{Status: http.StatusForbidden, Message: "That post isn't yours."})
+	})
+
+	_, err := rpc.GetVersion(t.Context(), &appv1.GetVersionRequest{})
+
+	assertStatus(t, err, codes.PermissionDenied, "That post isn't yours.")
+	client.AssertNothingReported()
 }

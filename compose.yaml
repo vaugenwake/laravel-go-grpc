@@ -6,6 +6,8 @@ services:
     user: "${UID:-1000}:${GID:-1000}"
     volumes:
       - .:/workspace
+    extra_hosts:
+      - host.docker.internal:host-gateway
     tmpfs:
       - /cache
     environment:
