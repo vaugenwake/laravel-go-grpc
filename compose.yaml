@@ -1,0 +1,12 @@
+services:
+  buf:
+    image: bufbuild/buf:1.75.0
+    profiles: [tools]
+    working_dir: /workspace
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - .:/workspace
+    tmpfs:
+      - /cache
+    environment:
+      XDG_CACHE_HOME: /cache

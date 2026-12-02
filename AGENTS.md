@@ -13,6 +13,8 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 - `jobs/` — Queued jobs.
 - `events/` & `listeners/` — Application events and listeners.
 - `database/` — Migrations, seeders, and factories.
+- `proto/` — Protobuf definitions (buf module root). `gen/` holds the generated Go code; never edit it by hand.
+- `rpc/` — gRPC server (`rpc.NewServer`, built in `services.New`) and one package per service (`rpc/versions`). Register services in `routes/grpc.go`.
 - `resources/js/pages/` — Inertia React page components.
 - `tests/feature/` — Feature and direct component tests using `tests.New(t)`.
 
@@ -20,6 +22,8 @@ This is a full-stack Laravel for Go application with an Inertia + React + TypeSc
 
 - Run tests: `go test ./...` (filter by name, e.g. `go test ./tests/feature -run Posts`)
 - Run app commands: `laravel <command>` (e.g. `laravel route:list`, `laravel list`, `laravel migrate`), or `go run . <command>` if the `laravel` CLI is not installed
+- Serve gRPC alongside `serve`: `laravel grpc:serve` (listens on `GRPC_ADDRESS`, default `127.0.0.1:9090`)
+- Lint and regenerate protobuf code with buf in Docker: `npm run proto` (runs `docker compose run --rm buf lint` and `buf generate`; never install buf locally)
 - Vet Go: `go vet ./...`
 - Format Go: `gofmt -w .`
 - Typecheck frontend: `npm run types:check`

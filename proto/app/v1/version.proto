@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package app.v1;
+
+service VersionService {
+  rpc GetVersion(GetVersionRequest) returns (GetVersionResponse);
+}
+
+message GetVersionRequest {}
+
+message GetVersionResponse {
+  string laravel = 1;
+}
